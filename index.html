@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KidJoy — Học Tiếng Anh & Toán Vui Nhộn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Decorative floating background shapes -->
+  <div class="bg-decor" aria-hidden="true">
+    <span class="float-shape s1">☁️</span>
+    <span class="float-shape s2">⭐</span>
+    <span class="float-shape s3">☁️</span>
+    <span class="float-shape s4">🎈</span>
+    <span class="float-shape s5">✨</span>
+    <span class="float-shape s6">🌈</span>
+  </div>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <button class="brand-btn" id="btn-home" type="button" title="Về trang chủ">
+      <span class="brand-mascot" id="topbar-mascot" aria-hidden="true">🦊</span>
+      <span class="brand-text">
+        <span class="brand-name">KidJoy</span>
+        <span class="brand-sub">Bé Học Vui</span>
+      </span>
+    </button>
+
+    <div class="topbar-stats">
+      <div class="stat-pill streak-pill" id="btn-streak-info" title="Chuỗi ngày học liên tiếp">
+        <span aria-hidden="true">🔥</span>
+        <span id="stat-streak">0</span>
+      </div>
+      <div class="stat-pill star-pill" title="Tổng số sao">
+        <span aria-hidden="true">⭐</span>
+        <span id="stat-stars">0</span>
+      </div>
+      <div class="stat-pill card-pill" title="Số thẻ đã thuộc">
+        <span aria-hidden="true">🎴</span>
+        <span id="stat-mastered">0/50</span>
+      </div>
+      <button
+        class="icon-btn buddy-btn"
+        id="btn-pick-mascot"
+        type="button"
+        aria-label="Chọn linh vật"
+        title="Đổi bạn đồng hành"
+      >
+        🦊
+      </button>
+      <button
+        class="icon-btn sound-btn"
+        id="btn-sound"
+        type="button"
+        aria-label="Bật hoặc tắt âm thanh"
+        title="Bật/tắt âm thanh"
+      >
+        🔊
+      </button>
+    </div>
+  </header>
+
+  <!-- Main App Container -->
+  <main class="app-container">
+    <!-- VIEW 1: HOME -->
+    <section id="view-home" class="view active">
+      <div class="hero-card">
+        <div class="hero-mascot-wrap">
+          <div class="mascot-bubble" id="home-mascot-msg">
+            Chào bé! Hôm nay mình học tiếng Anh thật vui nhé! 🌟
+          </div>
+          <div class="hero-mascot" id="home-mascot" aria-hidden="true">🦊</div>
+        </div>
+        <div class="hero-info">
+          <span class="demo-badge">Bản Demo • Lưu tự động</span>
+          <h1 class="hero-title">Vừa Học Vừa Chơi!</h1>
+          <p class="hero-desc">
+            Chinh phục từng level tiếng Anh từ cơ bản đến nâng cao bằng trò chơi thú vị và thẻ ghi nhớ thông minh.
+          </p>
+          <div class="hero-actions" id="continue-banner"></div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Chọn Môn Học</h2>
+      <div class="subject-grid">
+        <button class="subject-card subject-english" id="btn-open-english" type="button">
+          <div class="subject-icon">🇬🇧</div>
+          <div class="subject-body">
+            <div class="subject-head">
+              <h3>Tiếng Anh</h3>
+              <span class="badge badge-live">5 Level</span>
+            </div>
+            <p>Từ vựng, phát âm chuẩn, thẻ ghi nhớ & 3 trò chơi siêu vui.</p>
+            <div class="mini-progress">
+              <div class="mini-progress-bar" id="home-en-progress" style="width: 0%"></div>
+            </div>
+            <span class="mini-progress-label" id="home-en-progress-text">Đã hoàn thành 0/5 level</span>
+          </div>
+        </button>
+
+        <button class="subject-card subject-math" id="btn-open-math" type="button">
+          <div class="subject-icon">🧮</div>
+          <div class="subject-body">
+            <div class="subject-head">
+              <h3>Toán Học</h3>
+              <span class="badge badge-live badge-math">5 Level</span>
+            </div>
+            <p>Tập đếm, cộng trừ nhanh, hình khối và so sánh qua trò chơi.</p>
+            <div class="mini-progress">
+              <div class="mini-progress-bar math-bar" id="home-math-progress" style="width: 0%"></div>
+            </div>
+            <span class="mini-progress-label math-label" id="home-math-progress-text">Đã hoàn thành 0/5 level</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="quick-bar">
+        <button class="quick-btn quick-flash" id="btn-quick-flash" type="button">
+          <span class="quick-emoji">🎴</span>
+          <span>Ôn Thẻ Ghi Nhớ</span>
+        </button>
+        <button class="quick-btn quick-badges" id="btn-open-badges" type="button">
+          <span class="quick-emoji">🏆</span>
+          <span>Huy Hiệu (<span id="home-badges-count">0/8</span>)</span>
+        </button>
+        <button class="quick-btn quick-reset" id="btn-reset-open" type="button">
+          <span class="quick-emoji">🔄</span>
+          <span>Đặt Lại Tiến Độ</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: LEVEL MAP -->
+    <section id="view-levels" class="view">
+      <div class="view-header">
+        <button class="btn btn-back" id="btn-levels-back" type="button">← Trang chủ</button>
+        <div>
+          <h1 class="page-title" id="levels-title">Bản Đồ Tiếng Anh</h1>
+          <p class="page-sub" id="levels-sub">Vượt từng màn để mở khóa thử thách mới!</p>
+        </div>
+      </div>
+
+      <div class="level-grid" id="level-grid"></div>
+    </section>
+
+    <!-- VIEW 3: LEVEL HUB (Flashcards + 3 Mini-games) -->
+    <section id="view-level-hub" class="view">
+      <div class="view-header">
+        <button class="btn btn-back" id="btn-hub-back" type="button">← Bản đồ</button>
+        <div class="hub-title-wrap">
+          <span class="level-chip" id="hub-level-badge">Level 1</span>
+          <h1 class="page-title" id="hub-level-title">Màu Sắc & Lời Chào</h1>
+        </div>
+      </div>
+
+      <div class="hub-summary-card" id="hub-summary"></div>
+
+      <h2 class="section-title">Bước 1: Ghi nhớ từ vựng</h2>
+      <button class="activity-banner banner-flash" id="btn-start-flashcards" type="button">
+        <div class="activity-icon">🎴</div>
+        <div class="activity-info">
+          <h3>Thẻ Ghi Nhớ (Flashcards)</h3>
+          <p>Lật thẻ xem nghĩa, nghe phát âm và đánh dấu từ đã thuộc.</p>
+        </div>
+        <span class="activity-cta" id="hub-flash-status">0/5 đã thuộc →</span>
+      </button>
+
+      <h2 class="section-title">Bước 2: Chọn trò chơi vui nhộn</h2>
+      <div class="game-mode-grid" id="game-mode-grid"></div>
+
+      <div class="hub-play-all">
+        <label class="speed-toggle" for="toggle-speed-mode">
+          <input type="checkbox" id="toggle-speed-mode" />
+          <span class="speed-track"><span class="speed-thumb"></span></span>
+          <span class="speed-label">⏱️ Chế độ Thách Đấu (+10 điểm khi trả lời nhanh)</span>
+        </label>
+        <button class="btn btn-primary btn-lg" id="btn-play-mix" type="button">
+          🚀 Chơi Tổng Hợp & Qua Màn!
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 4: FLASHCARDS -->
+    <section id="view-flashcards" class="view">
+      <div class="view-header">
+        <button class="btn btn-back" id="btn-flash-back" type="button">← Quay lại</button>
+        <div>
+          <h1 class="page-title" id="flash-title">Thẻ Ghi Nhớ</h1>
+          <p class="page-sub" id="flash-subtitle">Chạm vào thẻ để lật xem nghĩa nhé!</p>
+        </div>
+      </div>
+
+      <div class="flash-filter-row" id="flash-filters">
+        <button class="chip-btn active" data-filter="all" type="button">Tất cả</button>
+        <button class="chip-btn" data-filter="review" type="button">Cần ôn lại</button>
+        <button class="chip-btn" data-filter="mastered" type="button">Đã thuộc</button>
+      </div>
+
+      <div class="flash-progress-wrap">
+        <span id="flash-counter">1 / 5</span>
+        <div class="chunky-bar">
+          <div class="chunky-bar-fill fill-purple" id="flash-progress-bar" style="width: 20%"></div>
+        </div>
+        <span id="flash-mastered-badge">⭐ 0</span>
+      </div>
+
+      <div class="flash-stage" id="flash-stage">
+        <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="Lật thẻ ghi nhớ">
+          <div class="flashcard-face flashcard-front">
+            <div class="card-status-pill" id="fc-status-front">Mới học</div>
+            <div class="fc-emoji" id="fc-emoji">🐱</div>
+            <div class="fc-word" id="fc-word">Cat</div>
+            <div class="fc-phonetic" id="fc-phonetic">/kæt/</div>
+            <button class="btn btn-speak" id="btn-fc-speak-front" type="button">
+              🔊 Nghe phát âm
+            </button>
+            <div class="fc-hint">Chạm vào thẻ để xem nghĩa ↻</div>
+          </div>
+
+          <div class="flashcard-face flashcard-back">
+            <div class="card-status-pill back-pill" id="fc-status-back">Nghĩa tiếng Việt</div>
+            <div class="fc-meaning" id="fc-meaning">Con mèo</div>
+            <div class="fc-example-box">
+              <div class="fc-example-en" id="fc-example-en">The cat is cute.</div>
+              <div class="fc-example-vi" id="fc-example-vi">Con mèo thật dễ thương.</div>
+            </div>
+            <button class="btn btn-speak btn-speak-back" id="btn-fc-speak-back" type="button">
+              🔊 Nghe câu ví dụ
+            </button>
+            <div class="fc-hint">Chạm lại để xem mặt trước ↻</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flash-empty" id="flash-empty" hidden>
+        <div class="empty-emoji">🎉</div>
+        <h3 id="flash-empty-title">Tuyệt vời!</h3>
+        <p id="flash-empty-desc">Không còn thẻ nào trong mục này.</p>
+        <button class="btn btn-primary" id="btn-flash-show-all" type="button">Xem tất cả thẻ</button>
+      </div>
+
+      <div class="flash-controls" id="flash-controls">
+        <button class="btn btn-nav" id="btn-fc-prev" type="button">← Trước</button>
+        <button class="btn btn-review" id="btn-fc-review" type="button">🤔 Cần ôn lại</button>
+        <button class="btn btn-master" id="btn-fc-master" type="button">✅ Đã thuộc!</button>
+        <button class="btn btn-nav" id="btn-fc-next" type="button">Sau →</button>
+      </div>
+    </section>
+
+    <!-- VIEW 5: GAME ARENA -->
+    <section id="view-game" class="view">
+      <div class="game-topbar">
+        <button class="btn btn-back" id="btn-game-exit" type="button">← Thoát</button>
+        <div class="game-progress-wrap">
+          <div class="chunky-bar">
+            <div class="chunky-bar-fill fill-green" id="game-progress-bar" style="width: 0%"></div>
+          </div>
+          <span class="game-round-label" id="game-round-label">1 / 6</span>
+        </div>
+        <div class="game-score-pill" id="game-score-pill">⭐ 0</div>
+      </div>
+
+      <div class="game-mascot-bar">
+        <span class="game-mascot" id="game-mascot">🦊</span>
+        <div class="game-prompt-bubble" id="game-prompt">Chọn đáp án đúng nhé!</div>
+      </div>
+
+      <div class="game-timer-wrap" id="game-timer-wrap" hidden>
+        <span class="timer-icon" aria-hidden="true">⏱️</span>
+        <div class="chunky-bar">
+          <div class="chunky-bar-fill fill-timer" id="game-timer-bar" style="width: 100%"></div>
+        </div>
+        <span class="timer-text" id="game-timer-text">15s</span>
+      </div>
+
+      <div class="game-board" id="game-board"></div>
+    </section>
+
+    <!-- VIEW 6: LEVEL COMPLETE -->
+    <section id="view-result" class="view">
+      <div class="result-card">
+        <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+        <div class="result-mascot" id="result-mascot">🎉</div>
+        <h1 class="result-title" id="result-title">Hoàn Thành Level!</h1>
+        <p class="result-sub" id="result-sub">Bé giỏi quá đi! Tiến độ đã được lưu lại rồi.</p>
+
+        <div class="result-stars" id="result-stars" aria-label="Số sao đạt được">
+          <span>⭐</span><span>⭐</span><span>⭐</span>
+        </div>
+
+        <div class="result-stats">
+          <div class="r-stat">
+            <span class="r-stat-val" id="res-score">0</span>
+            <span class="r-stat-lbl">Điểm</span>
+          </div>
+          <div class="r-stat">
+            <span class="r-stat-val" id="res-correct">0/0</span>
+            <span class="r-stat-lbl">Trả lời đúng</span>
+          </div>
+        </div>
+
+        <div class="result-saved-note">💾 Đã lưu tiến độ — lần sau bé vào vẫn chơi tiếp được!</div>
+
+        <div class="result-actions">
+          <button class="btn btn-secondary" id="btn-result-replay" type="button">🔄 Chơi lại</button>
+          <button class="btn btn-primary" id="btn-result-next" type="button">Level tiếp theo →</button>
+        </div>
+        <button class="btn btn-link" id="btn-result-map" type="button">Quay về Bản đồ Level</button>
+      </div>
+    </section>
+    <!-- VIEW 7: BADGES & REWARDS -->
+    <section id="view-badges" class="view">
+      <div class="view-header">
+        <button class="btn btn-back" id="btn-badges-back" type="button">← Trang chủ</button>
+        <div>
+          <h1 class="page-title">Bộ Sưu Tập Huy Hiệu 🏆</h1>
+          <p class="page-sub" id="badges-sub">Học mỗi ngày để mở khóa đủ 8 huy hiệu siêu ngầu!</p>
+        </div>
+      </div>
+
+      <div class="badges-summary" id="badges-summary"></div>
+      <div class="badges-grid" id="badges-grid"></div>
+    </section>
+  </main>
+
+  <!-- Simple Modal for Math Preview & Reset Confirm -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-emoji" id="modal-emoji">🧮</div>
+      <h2 id="modal-title">Tiêu đề</h2>
+      <p id="modal-desc">Nội dung</p>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Scripts (works both with file:// and http://) -->
+  <script src="src/data.js"></script>
+  <script src="src/storage.js"></script>
+  <script src="src/rewards.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/flashcards.js"></script>
+  <script src="src/games.js"></script>
+  <script src="src/math-games.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
